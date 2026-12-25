@@ -21,9 +21,9 @@
     <div id="near-status" class="small text-muted mb-2"></div>
 
     <div id="category-filter" class="d-flex flex-wrap gap-2 mb-3">
-        <button type="button" class="btn btn-sm btn-dark" data-category="">All</button>
+        <button type="button" class="btn btn-sm btn-dark rounded-pill" data-category="">All</button>
         @foreach ($categories as $category)
-            <button type="button" class="btn btn-sm btn-outline-dark" data-category="{{ $category->id }}">{{ $category->name }}</button>
+            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-category="{{ $category->id }}">{{ $category->name }}</button>
         @endforeach
     </div>
 

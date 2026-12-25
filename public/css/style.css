@@ -1,5 +1,62 @@
 /* PlaceSpotter custom styles (Bootstrap does most of the work) */
 
+/* one green for the navbar, buttons and links */
+:root {
+    --brand: #146c43;
+    --brand-dark: #0f5132;
+    --bs-link-color-rgb: 20, 108, 67;
+    --bs-link-hover-color-rgb: 15, 81, 50;
+}
+
+.navbar {
+    --bs-navbar-color: rgba(255, 255, 255, 0.8);
+    background-color: var(--brand);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+}
+
+.card {
+    --bs-card-border-radius: 0.9rem;
+    --bs-card-inner-border-radius: 0.85rem;
+    --bs-card-border-color: #e9ecef;
+}
+
+/* place cards lift a little on hover */
+.place-card {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.place-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+/* home page */
+.hero {
+    background: linear-gradient(135deg, #d1e7dd, #f1f8f4);
+    border-radius: 1rem;
+}
+
+.feature {
+    height: 100%;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 0.9rem;
+}
+
 .places-map {
     height: 400px;
 }

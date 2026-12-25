@@ -1,4 +1,4 @@
-<div class="card h-100 shadow-sm">
+<div class="card place-card h-100 shadow-sm">
     @include('places._photo', ['height' => 180])
     <div class="card-body">
         <span class="badge mb-2" style="background-color: {{ $place->category->color }}">{{ $place->category->name }}</span>

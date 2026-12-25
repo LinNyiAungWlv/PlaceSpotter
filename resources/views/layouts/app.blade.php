@@ -10,7 +10,7 @@
     @stack('styles')
 </head>
 <body class="bg-light">
-    <nav class="navbar navbar-expand-md navbar-dark bg-success">
+    <nav class="navbar navbar-expand-md navbar-dark sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('home') }}">PlaceSpotter</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -18,9 +18,9 @@
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('places.index') }}">Places</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('places.index') ? 'active' : '' }}" href="{{ route('places.index') }}">Places</a></li>
                     @auth
-                        <li class="nav-item"><a class="nav-link" href="{{ route('places.create') }}">Add place</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('places.create') ? 'active' : '' }}" href="{{ route('places.create') }}">Add place</a></li>
                         <li class="nav-item"><span class="nav-link text-white">Hi, {{ auth()->user()->name }}</span></li>
                         <li class="nav-item">
                             <form method="POST" action="{{ route('logout') }}">
@@ -29,8 +29,8 @@
                             </form>
                         </li>
                     @else
-                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Log in</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Register</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Log in</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}" href="{{ route('register') }}">Register</a></li>
                     @endauth
                 </ul>
             </div>
