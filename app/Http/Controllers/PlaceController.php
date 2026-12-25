@@ -57,13 +57,14 @@ class PlaceController extends Controller
             ->get();
     }
 
-    // "Near me": places within 10 km, closest first (Haversine formula, distance in km)
+    // "Near me": places within 10 km, closest first
     private function nearby($query, float $lat, float $lng)
     {
         return $query
+            // MySQL's built-in distance function returns metres (POINT takes longitude first)
             ->selectRaw(
-                '(6371 * acos(cos(radians(?)) * cos(radians(latitude)) * cos(radians(longitude) - radians(?)) + sin(radians(?)) * sin(radians(latitude)))) AS distance',
-                [$lat, $lng, $lat]
+                'ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) / 1000 AS distance',
+                [$lng, $lat]
             )
             ->having('distance', '<', 10)
             ->orderBy('distance');
